@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Kursga Qo'shilish</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        .success-section {
+            display: none;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #38ef7d;
+            margin-bottom: 20px;
+        }
+
+        .success-section h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .success-section p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn-telegram {
+            display: inline-block;
+            padding: 16px 35px;
+            background: linear-gradient(135deg, #0088cc 0%, #00a8e8 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        .btn-telegram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 136, 204, 0.5);
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Asosiy knopka -->
+        <div id="mainSection">
+            <h1>📈 Trading Kursga<br>Xush Kelibsiz!</h1>
+            <button class="btn-main" onclick="showForm()">
+                Trading kursga qo'shilish
+            </button>
+        </div>
+
+        <!-- Forma -->
+        <div id="formSection" class="form-section">
+            <h1>Ma'lumotlaringiz</h1>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="firstName">Ism</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="Ismingizni kiriting">
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Familya</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="Familyangizni kiriting">
+                </div>
+                <div class="form-group">
+                    <label for="age">Yosh</label>
+                    <input type="number" id="age" name="age" required placeholder="Yoshingizni kiriting" min="10" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon raqam</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+998 XX XXX XX XX">
+                </div>
+                <button type="submit" class="btn-submit">
+                    Yuborish
+                </button>
+                <a class="back-btn" onclick="showMain()">← Orqaga</a>
+            </form>
+        </div>
+
+        <!-- Muvaffaqiyat -->
+        <div id="successSection" class="success-section">
+            <div class="success-icon">✓</div>
+            <h2>Ajoyib!</h2>
+            <p>Ma'lumotlaringiz qabul qilindi.<br>Siz bilan bog'lanishimiz uchun Telegram orqali bizga yozing:</p>
+            <a href="https://t.me/NazarboyTrade" target="_blank" class="btn-telegram">
+                📱 @NazarboyTrade ga yozish
+            </a>
+            <a class="back-btn" onclick="showMain()">← Bosh sahifaga qaytish</a>
+        </div>
+    </div>
+
+    <script>
+        const BOT_TOKEN = '8546153520:AAEqLW3zvvtiz_5-Ajm_ATVUN_GSbdenxH4';
+        const CHAT_ID = '7050310480';
+
+        function showForm() {
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('successSection').style.display = 'none';
+        }
+
+        function showMain() {
+            document.getElementById('mainSection').style.display = 'block';
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'none';
+            document.getElementById('registrationForm').reset();
+        }
+
+        function showSuccess() {
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'block';
+        }
+
+        async function sendToTelegram(data) {
+            const message = `🆕 Yangi ariza!\n\n` +
+                `👤 Ism: ${data.firstName}\n` +
+                `👤 Familya: ${data.lastName}\n` +
+                `🎂 Yosh: ${data.age}\n` +
+                `📱 Telefon: ${data.phone}`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                return response.ok;
+            } catch (error) {
+                console.error('Telegram xatolik:', error);
+                return false;
+            }
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                age: document.getElementById('age').value,
+                phone: document.getElementById('phone').value.trim()
+            };
+
+            const btn = document.querySelector('.btn-submit');
+            btn.textContent = 'Yuborilmoqda...';
+            btn.disabled = true;
+
+            await sendToTelegram(formData);
+
+            btn.textContent = 'Yuborish';
+            btn.disabled = false;
+
+            showSuccess();
+        });
+    </script>
+</body>
+</html>
